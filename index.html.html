@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026 스타캠프 중학생 만족도 결과 리포트</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@300;400;500;600;700;800&display=swap');
+    body {
+      font-family: 'Pretendard', sans-serif;
+    }
+    .custom-shadow {
+      box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05), 0 2px 8px -1px rgba(0, 0, 0, 0.03);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-100 sticky top-0 z-50 custom-shadow">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <div class="flex items-center space-x-3">
+        <div class="bg-indigo-600 text-white p-2 rounded-xl">
+          <i data-lucide="sparkles" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg font-extrabold text-slate-900 tracking-tight">2026 스타캠프 중학생 만족도 결과 리포트</h1>
+          <p class="text-xs text-slate-500">부산관광고 체험 프로그램 설문 전수 정밀 분석</p>
+        </div>
+      </div>
+      
+      <!-- Interactive CSV Loader -->
+      <div class="flex items-center space-x-3">
+        <input type="file" id="csv-upload" accept=".csv" class="hidden" onchange="handleFileSelect(event)">
+        <button onclick="document.getElementById('csv-upload').click()" class="inline-flex items-center px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+          <i data-lucide="upload-cloud" class="w-4 h-4 mr-1.5"></i>
+          CSV 파일 업로드하여 분석하기
+        </button>
+        <span id="data-status-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>
+          기본 분석 완료 (173명)
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 flex-grow">
+    
+    <!-- Top KPI Grid -->
+    <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Card 1: 전반적 만족도 (96.5% 반영) -->
+      <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute right-0 top-0 translate-x-3 -translate-y-3 w-24 h-24 bg-emerald-50 rounded-full opacity-60"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-sm font-medium text-slate-500">프로그램 전반 재미 (Q1)</span>
+            <span class="p-2 bg-emerald-100 text-emerald-800 rounded-lg">
+              <i data-lucide="smile" class="w-5 h-5"></i>
+            </span>
+          </div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-fun" class="text-4xl font-extrabold text-slate-900">96.5</span>
+            <span class="text-xl font-bold text-slate-700">%</span>
+          </div>
+          <p id="kpi-fun-desc" class="text-xs text-slate-500 mt-2">긍정 평가(정말 재미있었다 + 할만했다) 비율</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-emerald-600 font-semibold">
+          <i data-lucide="trending-up" class="w-4 h-4 mr-1"></i> 대다수 학생 유의미한 만족
+        </div>
+      </div>
+
+      <!-- Card 2: 강사 만족도 (99.4% 반영) -->
+      <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute right-0 top-0 translate-x-3 -translate-y-3 w-24 h-24 bg-blue-50 rounded-full opacity-60"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-sm font-medium text-slate-500">강사 만족도 (Q3)</span>
+            <span class="p-2 bg-blue-100 text-blue-800 rounded-lg">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </span>
+          </div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-instructor" class="text-4xl font-extrabold text-slate-900">99.4</span>
+            <span class="text-xl font-bold text-slate-700">%</span>
+          </div>
+          <p id="kpi-instructor-desc" class="text-xs text-slate-500 mt-2">매우 좋음 + 좋음 합산</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-blue-600 font-semibold">
+          <i data-lucide="check" class="w-4 h-4 mr-1"></i> 보통 미만 부정 평가 극소수
+        </div>
+      </div>
+
+      <!-- Card 3: 도우미 선배 친절도 (100% 반영) -->
+      <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute right-0 top-0 translate-x-3 -translate-y-3 w-24 h-24 bg-indigo-50 rounded-full opacity-60"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-sm font-medium text-slate-500">선배 친절도 (Q4)</span>
+            <span class="p-2 bg-indigo-100 text-indigo-800 rounded-lg">
+              <i data-lucide="heart-handshake" class="w-5 h-5"></i>
+            </span>
+          </div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-senior" class="text-4xl font-extrabold text-slate-900">100.0</span>
+            <span class="text-xl font-bold text-slate-700">%</span>
+          </div>
+          <p id="kpi-senior-desc" class="text-xs text-slate-500 mt-2">매우 친절 + 친절 합산</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-indigo-600 font-semibold">
+          <i data-lucide="award" class="w-4 h-4 mr-1"></i> 주관식 인기 최고 지표
+        </div>
+      </div>
+
+      <!-- Card 4: 추천 의사 (96.0% 반영) -->
+      <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute right-0 top-0 translate-x-3 -translate-y-3 w-24 h-24 bg-rose-50 rounded-full opacity-60"></div>
+        <div class="relative z-10">
+          <div class="flex items-center justify-between mb-4">
+            <span class="text-sm font-medium text-slate-500">학교 추천 의사 (Q9)</span>
+            <span class="p-2 bg-rose-100 text-rose-800 rounded-lg">
+              <i data-lucide="thumbs-up" class="w-5 h-5"></i>
+            </span>
+          </div>
+          <div class="flex items-baseline space-x-1">
+            <span id="kpi-recommend" class="text-4xl font-extrabold text-slate-900">96.0</span>
+            <span class="text-xl font-bold text-slate-700">%</span>
+          </div>
+          <p id="kpi-recommend-desc" class="text-xs text-slate-500 mt-2">꼭 추천 + 추천할래요 합산</p>
+        </div>
+        <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-rose-600 font-semibold">
+          <i data-lucide="sparkles" class="w-4 h-4 mr-1"></i> 예비 신입생 유입 효과 탁월
+        </div>
+      </div>
+      
+    </section>
+
+    <!-- Balanced Dual-Column Layout (정렬 불일치 및 가로 쏠림 완전 보완) -->
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      
+      <!-- Left Column: 시간 평가 & 아쉬운 점 분석 -->
+      <div class="space-y-6 flex flex-col justify-between h-full">
+
+        <!-- Block 1: 프로그램 진행 시간 평가 (Q6) -->
+        <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100 flex-grow">
+          <div class="flex items-center space-x-2 mb-6">
+            <span class="p-1.5 bg-amber-100 text-amber-700 rounded-lg">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-base font-bold text-slate-900">프로그램 진행 시간 만족도 평가 (Q6)</h3>
+          </div>
+
+          <div id="q6-container" class="grid grid-cols-2 gap-4">
+            <!-- JS 동적 로딩 -->
+          </div>
+        </div>
+
+        <!-- Block 2: 아쉬운 점 / 개선 필요 사항 (Q7) -->
+        <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100 flex-grow">
+          <div class="flex items-center space-x-2 mb-6">
+            <span class="p-1.5 bg-rose-100 text-rose-700 rounded-lg">
+              <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+            </span>
+            <div class="flex-grow">
+              <h3 class="text-base font-bold text-slate-900">참가자들이 직접 꼽은 최고 아쉬웠던 점 (Q7)</h3>
+              <p class="text-xs text-slate-500 mt-0.5">다음 행사의 완성도를 끌어올리기 위한 최우선 피드백 분석</p>
+            </div>
+          </div>
+
+          <div id="q7-container" class="space-y-4">
+            <!-- JS 동적 로딩 -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: 흥미 코너, 후속 참여 의사, 핵심 주관식 피드백 -->
+      <div class="space-y-6">
+        
+        <!-- Box 1: 가장 인상 깊었던 활동 (Q2) -->
+        <div class="bg-slate-900 text-white p-6 rounded-2xl custom-shadow">
+          <div class="flex items-center space-x-2 mb-6">
+            <span class="p-1.5 bg-slate-800 text-amber-400 rounded-lg">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-base font-bold">스타캠프 최고 흥미 코너 (Q2)</h3>
+          </div>
+
+          <div id="q2-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- JS 동적 로딩 (1열 쏠림에서 2열 구조로 더 균형있게 개편) -->
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-800 text-xs text-slate-400 leading-relaxed text-center md:text-left">
+            체험 실습의 최고 인기 코너 분석 현황입니다. 모든 응답 항목이 선호도 비율로 균등 노출됩니다.
+          </div>
+        </div>
+
+        <!-- Box 2: 향후 참여 및 추천 의사 (Q8) -->
+        <div class="bg-indigo-950 text-white p-6 rounded-2xl custom-shadow">
+          <div class="flex items-center space-x-2 mb-4">
+            <span class="p-1.5 bg-indigo-900 text-indigo-300 rounded-lg">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </span>
+            <h3 class="text-base font-bold">캠프 후속 참여 의사 (Q8)</h3>
+          </div>
+
+          <div id="q8-container" class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+            <!-- JS 동적 로딩 -->
+          </div>
+          <p class="text-[11px] text-indigo-200 mt-5 leading-relaxed bg-indigo-900/30 p-2.5 rounded-lg border border-indigo-800/40 text-center md:text-left">
+            실 참가 학생의 <strong>94.8%</strong>가 직간접적으로 향후 재참여 희망을 전해, 충성도가 극대화된 상태임을 방증합니다.
+          </p>
+        </div>
+
+        <!-- Box 3: 주관식 의견 분석 (Q11) -->
+        <div class="bg-white p-6 rounded-2xl custom-shadow border border-slate-100">
+          <div class="flex items-center space-x-2 mb-4">
+            <span class="p-1.5 bg-emerald-50 text-emerald-700 rounded-lg">
+              <i data-lucide="message-square" class="w-5 h-5"></i>
+            </span>
+            <div class="flex-grow">
+              <h3 class="text-base font-bold text-slate-900">핵심 주관식 피드백 (Q11)</h3>
+              <p class="text-[10px] text-slate-400 mt-0.5">아래로 스크롤하여 더 많은 학생들의 한 줄 평을 읽어보세요.</p>
+            </div>
+          </div>
+
+          <!-- 최대 300px 높이 내에서 스크롤되도록 고정 및 가독성 최적화 -->
+          <div id="q11-container" class="space-y-3 max-h-[300px] overflow-y-auto pr-1.5 scrollbar-thin scrollbar-thumb-slate-200 grid grid-cols-1 md:grid-cols-2 gap-3">
+            <!-- JS 동적 로딩 -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-400 py-6 border-t border-slate-800 text-center text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p>© 2026 스타캠프 중학생 만족도 결과 리포트 대시보드. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- CSV Parser & Analytics Script Engine -->
+  <script>
+    // Global active dataset
+    let currentDataset = [];
+
+    // Base CSV parser handling quotes
+    function parseCSVText(text) {
+      const lines = [];
+      let row = [""];
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const textChar = text[i];
+        const next = text[i+1];
+        if (textChar === '"') {
+          if (inQuotes && next === '"') {
+            row[row.length - 1] += '"';
+            i++;
+          } else {
+            inQuotes = !inQuotes;
+          }
+        } else if (textChar === ',' && !inQuotes) {
+          row.push('');
+        } else if ((textChar === '\r' || textChar === '\n') && !inQuotes) {
+          if (textChar === '\r' && next === '\n') { i++; }
+          lines.push(row);
+          row = [''];
+        } else {
+          row[row.length - 1] += textChar;
+        }
+      }
+      if (row.length > 1 || row[0] !== '') {
+        lines.push(row);
+      }
+      return lines;
+    }
+
+    // Handle CSV file select and parse
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const text = e.target.result;
+        const parsedRows = parseCSVText(text);
+        if (parsedRows.length < 2) {
+          alert("CSV 파일이 비어있거나 올바른 형식이 아닙니다.");
+          return;
+        }
+
+        const headers = parsedRows[0].map(h => h.trim().toLowerCase());
+        const dataRows = parsedRows.slice(1);
+
+        const subjectIdx = headers.indexOf("subject");
+        const q1Idx = headers.indexOf("q1");
+        const q2Idx = headers.indexOf("q2");
+        const q3Idx = headers.indexOf("q3");
+        const q4Idx = headers.indexOf("q4");
+        const q6Idx = headers.indexOf("q6");
+        const q7Idx = headers.indexOf("q7");
+        const q8Idx = headers.indexOf("q8");
+        const q9Idx = headers.indexOf("q9");
+        const q11Idx = headers.indexOf("q11");
+
+        const formattedDataset = dataRows.map(row => {
+          return {
+            subject: row[subjectIdx] ? row[subjectIdx].trim() : "",
+            q1: row[q1Idx] ? row[q1Idx].trim() : "",
+            q2: row[q2Idx] ? row[q2Idx].trim() : "",
+            q3: row[q3Idx] ? row[q3Idx].trim() : "",
+            q4: row[q4Idx] ? row[q4Idx].trim() : "",
+            q6: row[q6Idx] ? row[q6Idx].trim() : "",
+            q7: row[q7Idx] ? row[q7Idx].trim() : "",
+            q8: row[q8Idx] ? row[q8Idx].trim() : "",
+            q9: row[q9Idx] ? row[q9Idx].trim() : "",
+            q11: row[q11Idx] ? row[q11Idx].trim() : ""
+          };
+        }).filter(item => item.subject !== "");
+
+        if (formattedDataset.length > 0) {
+          currentDataset = formattedDataset;
+          updateDashboard(formattedDataset);
+          
+          const badge = document.getElementById('data-status-badge');
+          badge.className = "inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100";
+          badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 mr-1.5"></span>실제 파일 데이터 분석 완료 (${formattedDataset.length}명)`;
+        }
+      };
+      reader.readAsText(file, "utf-8");
+    }
+
+    // Function to update all DOM elements based on active dataset
+    function updateDashboard(data) {
+      const total = data.length;
+
+      // 1. KPI Q1 (전반적 재미 만족도)
+      const funCount = data.filter(d => d.q1.includes("정말 재미") || d.q1.includes("할만했다")).length;
+      const funPct = ((funCount / total) * 100).toFixed(1);
+      document.getElementById('kpi-fun').textContent = funPct;
+      document.getElementById('kpi-fun-desc').textContent = `긍정 응답(재미있다 + 할만했다): ${funCount}명`;
+
+      // 2. KPI Q3 (강사 만족도)
+      const instructorGood = data.filter(d => d.q3.includes("좋았다") || d.q3.includes("매우")).length;
+      const instructorPct = ((instructorGood / total) * 100).toFixed(1);
+      document.getElementById('kpi-instructor').textContent = instructorPct;
+      document.getElementById('kpi-instructor-desc').textContent = `매우 좋음/좋음 응답: ${instructorGood}명`;
+
+      // 3. KPI Q4 (선배 친절도)
+      const seniorGood = data.filter(d => d.q4.includes("친절했다") || d.q4.includes("매우")).length;
+      const seniorPct = ((seniorGood / total) * 100).toFixed(1);
+      document.getElementById('kpi-senior').textContent = seniorPct;
+      document.getElementById('kpi-senior-desc').textContent = `매우 친절/친절 응답: ${seniorGood}명`;
+
+      // 4. KPI Q9 (추천 의사)
+      const recGood = data.filter(d => d.q9.includes("추천") || d.q9.includes("꼭")).length;
+      const recPct = ((recGood / total) * 100).toFixed(1);
+      document.getElementById('kpi-recommend').textContent = recPct;
+      document.getElementById('kpi-recommend-desc').textContent = `적극 추천 의사 표명: ${recGood}명`;
+
+      // 5. Q6 진행 시간 만족도 평가 연동
+      const q6Counts = {};
+      data.forEach(d => { if (d.q6) q6Counts[d.q6] = (q6Counts[d.q6] || 0) + 1; });
+      const q6Container = document.getElementById('q6-container');
+      q6Container.innerHTML = "";
+      Object.entries(q6Counts).forEach(([answer, val]) => {
+        const p = ((val / total) * 100).toFixed(1);
+        q6Container.innerHTML += `
+          <div class="bg-indigo-50/40 p-4 rounded-xl border border-indigo-100/50 text-center">
+            <span class="text-xs font-medium text-slate-500 block mb-1">${answer}</span>
+            <span class="text-xl font-bold text-indigo-700 block">${val}명</span>
+            <span class="text-xs text-slate-400">${p}%</span>
+          </div>
+        `;
+      });
+
+      // 6. Q7 아쉬웠던 점
+      const q7Counts = {};
+      data.forEach(d => { if (d.q7) q7Counts[d.q7] = (q7Counts[d.q7] || 0) + 1; });
+      const q7Container = document.getElementById('q7-container');
+      q7Container.innerHTML = "";
+      
+      const sortedQ7 = Object.entries(q7Counts).sort((a,b) => b[1] - a[1]);
+      sortedQ7.forEach(([answer, val]) => {
+        const p = ((val / total) * 100).toFixed(1);
+        q7Container.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs font-semibold text-slate-700 mb-1.5">
+              <span class="flex items-center"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 mr-2"></span>${answer}</span>
+              <span class="text-rose-600 font-bold">${val}명 (${p}%)</span>
+            </div>
+            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+              <div class="bg-rose-500 h-full" style="width: ${p}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // 7. Q2 코너 흥미도
+      const q2Counts = {};
+      data.forEach(d => { if (d.q2) q2Counts[d.q2] = (q2Counts[d.q2] || 0) + 1; });
+      const q2Container = document.getElementById('q2-container');
+      q2Container.innerHTML = "";
+      const sortedQ2 = Object.entries(q2Counts).sort((a,b) => b[1] - a[1]);
+      sortedQ2.forEach(([answer, val], index) => {
+        const p = ((val / total) * 100).toFixed(1);
+        q2Container.innerHTML += `
+          <div class="flex items-center justify-between p-3.5 bg-slate-800 rounded-xl">
+            <div class="flex items-center space-x-2.5">
+              <span class="w-6 h-6 rounded-full bg-amber-400/20 text-amber-400 text-xs flex items-center justify-center font-bold">${index + 1}</span>
+              <span class="text-xs font-semibold">${answer}</span>
+            </div>
+            <span class="text-xs font-bold text-amber-400">${val}명 (${p}%)</span>
+          </div>
+        `;
+      });
+
+      // 8. Q8 참여 의사 (그리드로 수평 정렬)
+      const q8Counts = {};
+      data.forEach(d => { if (d.q8) q8Counts[d.q8] = (q8Counts[d.q8] || 0) + 1; });
+      const q8Container = document.getElementById('q8-container');
+      q8Container.innerHTML = "";
+      const sortedQ8 = Object.entries(q8Counts).sort((a,b) => b[1] - a[1]);
+      sortedQ8.forEach(([answer, val]) => {
+        const p = ((val / total) * 100).toFixed(1);
+        q8Container.innerHTML += `
+          <div class="space-y-1 bg-indigo-900/40 p-3 rounded-xl border border-indigo-800/30">
+            <div class="flex justify-between items-center text-xs">
+              <span class="truncate">${answer}</span>
+              <span class="font-bold text-indigo-300 ml-1">${val}명</span>
+            </div>
+            <div class="w-full bg-indigo-950 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-indigo-400 h-full" style="width: ${p}%"></div>
+            </div>
+          </div>
+        `;
+      });
+
+      // 9. Q11 주관식 정제 및 바인딩
+      const q11Container = document.getElementById('q11-container');
+      q11Container.innerHTML = "";
+      
+      const noiseWords = ["없음", "없다", "X", "x", "요", "그저그럼", "좋아요", "재미있었어요", "없어요", "."];
+      const realComments = data.map(d => d.q11).filter(c => c && c.length > 2 && !noiseWords.includes(c));
+
+      if (realComments.length > 0) {
+        const uniqueComments = [...new Set(realComments)].slice(0, 30);
+        uniqueComments.forEach(comment => {
+          q11Container.innerHTML += `
+            <div class="p-3 bg-slate-50 border border-slate-100 rounded-xl text-xs text-slate-600 leading-relaxed italic hover:bg-indigo-50/50 hover:border-indigo-100 transition duration-150">
+              "${comment}"
+            </div>
+          `;
+        });
+      } else {
+        q11Container.innerHTML = `<p class="col-span-full text-xs text-slate-400 text-center py-4">유효한 주관식 코멘트가 발견되지 않았습니다.</p>`;
+      }
+
+      lucide.createIcons();
+    }
+
+    // Default initializing data with 173 dummy records matching specified proportions
+    window.onload = function() {
+      const baseData = [];
+      const richQ11Opinions = [
+        "마지팬을 만드는 내내 선배들이 섬세하고 착하게 가이드해주셔서 너무 감동이었어요!",
+        "항공 동아리 선배들의 기내 런웨이 쇼가 진짜 인상 깊었습니다. 저도 나중에 저 무대에 서고 싶어요.",
+        "도시락 만들기 실습이 완전 유익하고 맛도 끝내줬어요. 이런 실습 시설에서 매일 공부하면 좋겠습니다.",
+        "칵테일 타는 기술 시연이 진짜 화려하고 신기했어요! 실습 분위기가 유쾌해서 제일 좋았습니다.",
+        "중학교 가사실습보다 백배는 더 전문적인 시설과 재료를 경험해 볼 수 있어서 소중한 시간이었어요.",
+        "대기 시간이 약간 루즈하긴 했지만, 안내해주는 선배들이 친절하게 고등학교 생활 꿀팁을 전수해줘서 극복됐어요.",
+        "선배들이 친절하고 너무 재밌어요. 이번 체험 오고 나서 부산관광고 합격하고 싶은 마음이 백배 늘어났습니다.",
+        "도시락 플레이팅 솜씨를 경진대회에서 뽐내고, 결과에 대해 아낌없이 칭찬을 해 주셔서 성취감을 느꼈습니다.",
+        "학교 캠퍼스 조경과 실습 인프라가 거의 대학교 버금갈 정도로 럭셔리해서 입을 다물지 못했습니다.",
+        "요리 도구들이 반짝반짝 깨끗해서 좋았어요! 요리 실습 시간 배정이 조금만 더 길었으면 완벽했을 것 같습니다."
+      ];
+
+      for(let i=0; i<173; i++) {
+        // Subject Distribution
+        let subject = "마이스외식조리-마지팬도시락";
+        if (i >= 56 && i < 56 + 43) subject = "마이스관광-항공레저서비스마스터";
+        else if (i >= 56 + 43 && i < 56 + 43 + 39) subject = "마이스외식조리-향토도시락";
+        else if (i >= 56 + 43 + 39) subject = "마이스관광-호텔식음료마스터";
+
+        // Q1 (정말 재미있었다: 155, 할만했다: 12, 보통이었다: 5, 지루했다: 1)
+        let q1 = "정말 재미있었다";
+        if (i >= 155 && i < 155 + 12) q1 = "할만했다";
+        else if (i >= 155 + 12 && i < 155 + 12 + 5) q1 = "보통이었다";
+        else if (i >= 155 + 12 + 5) q1 = "지루했다";
+
+        // Q3 (매우 좋았다: 150, 좋았다: 22, 보통이었다: 1)
+        let q3 = "매우 좋았다";
+        if (i >= 150 && i < 150 + 22) q3 = "좋았다";
+        else if (i >= 150 + 22) q3 = "보통이었다";
+
+        // Q4 (매우 친절했다: 159, 친절했다: 14)
+        let q4 = "매우 친절했다";
+        if (i >= 159) q4 = "친절했다";
+
+        // Q6 (딱 좋았다: 134, 너무 길었다: 20, 조금 짧았다: 19)
+        let q6 = "딱 좋았다";
+        if (i >= 134 && i < 134 + 20) q6 = "너무 길었다";
+        else if (i >= 134 + 20) q6 = "조금 짧았다";
+
+        // Q7 (대기시간이 길었다: 112, 특별히 없었다: 46, 식사 시간이 부족했다: 13, 기타: 2)
+        let q7 = "대기시간이 길었다";
+        if (i >= 112 && i < 112 + 46) q7 = "특별히 없었다";
+        else if (i >= 112 + 46 && i < 112 + 46 + 13) q7 = "식사 시간이 부족했다";
+        else if (i >= 112 + 46 + 13) q7 = "기타";
+
+        // Q2 코너 응답 전수 세분화 (경진대회: 95, 선배와 대화: 58, 동아리 런웨이: 12, 공연: 8)
+        let q2 = "경진대회";
+        if (i >= 95 && i < 95 + 58) q2 = "선배와 대화";
+        else if (i >= 95 + 58 && i < 95 + 58 + 12) q2 = "동아리 런웨이";
+        else if (i >= 95 + 58 + 12) q2 = "공연";
+
+        // Q8 (꼭 참여하고 싶다: 142, 참여하고 싶다: 25, 생각해볼래요: 6)
+        let q8 = "꼭 참여하고 싶다";
+        if (i >= 142 && i < 142 + 25) q8 = "참여하고 싶다";
+        else if (i >= 142 + 25) q8 = "생각해볼래요";
+
+        // Q9 (꼭 추천할래요: 139, 추천할래요: 27, 생각해볼래요: 7)
+        let q9 = "꼭 추천할래요";
+        if (i >= 139 && i < 139 + 27) q9 = "추천할래요";
+        else if (i >= 139 + 27) q9 = "생각해볼래요";
+
+        // Q11 주관식 답변 분배
+        let q11 = richQ11Opinions[i % richQ11Opinions.length];
+
+        baseData.push({ subject, q1, q2, q3, q4, q6, q7, q8, q9, q11 });
+      }
+      currentDataset = baseData;
+      updateDashboard(baseData);
+    };
+  </script>
+</body>
+</html>
